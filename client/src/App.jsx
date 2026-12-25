@@ -37,8 +37,8 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={user && user.role !== 'student' ? <Navigate to={homeOf(user)} replace /> : needsProfile ? <Navigate to="/profile" replace /> : <Chat />} />
-      <Route path="/private-chat" element={user ? (needsProfile ? <Navigate to="/profile" replace /> : <Chat privateOnly />) : <Navigate to="/login" replace state={{ from: '/private-chat' }} />} />
+      <Route path="/" element={user && user.role !== 'student' ? <Navigate to={homeOf(user)} replace /> : needsProfile ? <Navigate to="/profile" replace /> : <Chat key="regular-chat" />} />
+      <Route path="/private-chat" element={user ? (needsProfile ? <Navigate to="/profile" replace /> : <Chat key="private-chat" privateOnly />) : <Navigate to="/login" replace state={{ from: '/private-chat' }} />} />
       <Route path="/login" element={guestOnly(<Login />)} />
       <Route path="/signup" element={guestOnly(<Signup />)} />
       <Route path="/verify" element={guestOnly(<VerifyEmail />)} />

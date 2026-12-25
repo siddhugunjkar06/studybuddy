@@ -158,6 +158,11 @@ export default function Chat({ privateOnly = false }) {
   const loadChats = useCallback(() => (user ? api('/chat/chats').then(setChats).catch(() => {}) : null), [user]);
   useEffect(() => { loadChats(); }, [loadChats]);
 
+  function gate(question) {
+    sessionStorage.setItem('sb_pending', question);
+    setWall(question);
+  }
+
   // After logging in, answer the question that was waiting.
   useEffect(() => {
     const p = sessionStorage.getItem('sb_pending');
